@@ -26,11 +26,19 @@ class Gato:
     def miar(self):
         print("miau!")
 
-    def cacar(self, presa_peso):
-        if self.peso > presa_peso:
+    def cacar(self, presa):
+        if self.peso > presa.peso:
             print("caçou a presa com sucesso!")
         else:
-            print("a presa escapou")
+            presa.escapar()
+            
+class Presa:
+    def __init__(self, peso, defesa):
+        self.peso = peso
+        self.defesa = defesa
+
+    def escapar(self):
+        print("A presa escapou!")
 
 # método principal - primeira função a ser chamada
 if __name__ == "__main__":
@@ -46,5 +54,8 @@ if __name__ == "__main__":
     # interajir com o objeto gato
     garfield.miar()
     frajola.miar()
-    garfield.cacar(4)
-    frajola.cacar(4)
+    # instanciar a presa
+    coelho = Presa(4, "correr")
+    # caçar a presa
+    garfield.cacar(coelho)
+    frajola.cacar(coelho)
