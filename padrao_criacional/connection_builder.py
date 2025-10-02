@@ -1,14 +1,22 @@
-import conexao as Conexao
+# import conexao as Conexao
+from config import Config
+import mysql.connector as conn
+
 class ConnectionBuilder:
-    def __init__(self, config):
-        self.config = config
+    def __init__(self):
+        self.config = None
         self.connection = None
         self.cursor = None
 
-    # def build(self):
     def build(self):
         # obter conexão
-        self.connection = Conexao.connection_factory(self.config)
+        self.config = Config("localhost", 3307, "projeto_db", "root", "admin")
+        self.connection = self.config.connection_factory()
         # obter cursor
-        self.cursor = self.connection.cursor()
-        return self
+        if self.connection:
+            try:
+                self.cursor = self.connection.cursor()
+                print("cursor obtido com sucesso")
+            except conn.Error as erro:
+                print(f"Erro ao obter cursor: {erro}")
+                self.cursor = None

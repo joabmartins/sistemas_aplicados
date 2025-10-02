@@ -1,5 +1,16 @@
-import connection_builder as ConnectionBuilder
-import conexao as Conexao
+# import connection_builder as ConnectionBuilder
+# import conexao as Conexao
+from connection_builder import ConnectionBuilder
+
 if __name__ == "__main__":
-    config = Conexao("localhost", 3307, "projeto_db", "root", "admin")
-    builder = ConnectionBuilder.build(config)
+    builder = ConnectionBuilder()
+    builder.build()
+
+    print("...fazendo as consultas ao banco de dados...")
+
+    if builder.cursor:
+        print("fechando o cursor")
+        builder.cursor.close()
+    if builder.connection:
+        print("fechando a conexão")
+        builder.connection.close()
